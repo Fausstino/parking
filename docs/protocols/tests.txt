@@ -1,0 +1,47 @@
+test_daily_reset (test_project.AlgorithmsTests.test_daily_reset) ... ok
+test_day (test_project.AlgorithmsTests.test_day) ... ok
+test_duplicate_group (test_project.AlgorithmsTests.test_duplicate_group) ... ok
+test_empty_groups (test_project.AlgorithmsTests.test_empty_groups) ... ok
+test_empty_revenue (test_project.AlgorithmsTests.test_empty_revenue) ... ok
+test_free_interval (test_project.AlgorithmsTests.test_free_interval) ... ok
+test_input_unchanged (test_project.AlgorithmsTests.test_input_unchanged) ... ok
+test_invalid_periodicity (test_project.AlgorithmsTests.test_invalid_periodicity) ... ok
+test_invalid_time (test_project.AlgorithmsTests.test_invalid_time) ... ok
+test_leap_year (test_project.AlgorithmsTests.test_leap_year) ... ok
+test_midnight (test_project.AlgorithmsTests.test_midnight) ... ok
+test_monthly (test_project.AlgorithmsTests.test_monthly) ... ok
+test_multiple_days (test_project.AlgorithmsTests.test_multiple_days) ... ok
+test_negative_duration (test_project.AlgorithmsTests.test_negative_duration) ... ok
+test_night (test_project.AlgorithmsTests.test_night) ... ok
+test_oversized_task (test_project.AlgorithmsTests.test_oversized_task) ... ok
+test_reference_schedule (test_project.AlgorithmsTests.test_reference_schedule) ... ok
+test_revenue_reference (test_project.AlgorithmsTests.test_revenue_reference) ... ok
+test_tariff_boundary (test_project.AlgorithmsTests.test_tariff_boundary) ... ok
+test_timezone_contract (test_project.AlgorithmsTests.test_timezone_contract) ... ok
+test_unequal_shifts_regression (test_project.AlgorithmsTests.test_unequal_shifts_regression) ... ok
+test_weekdays_holiday (test_project.AlgorithmsTests.test_weekdays_holiday) ... ok
+test_weekly (test_project.AlgorithmsTests.test_weekly) ... ok
+test_zero_session (test_project.AlgorithmsTests.test_zero_session) ... ok
+test_cross_midnight (test_project.JavaComparisonTests.test_cross_midnight) ... ok
+test_free_interval_removed (test_project.JavaComparisonTests.test_free_interval_removed) ... ok
+test_no_groups (test_project.JavaComparisonTests.test_no_groups) ... ok
+test_no_holidays (test_project.JavaComparisonTests.test_no_holidays) ... ok
+test_reference (test_project.JavaComparisonTests.test_reference) ... ok
+test_unequal_shifts (test_project.JavaComparisonTests.test_unequal_shifts) ... ok
+test_capacity_decrease (test_project.StorageTests.test_capacity_decrease) ... ok
+test_capacity_insert (test_project.StorageTests.test_capacity_insert) ... ok
+test_capacity_update (test_project.StorageTests.test_capacity_update) ... ok
+test_integrity (test_project.StorageTests.test_integrity) ... ok
+test_missing_group (test_project.StorageTests.test_missing_group) ... ok
+test_missing_zone (test_project.StorageTests.test_missing_zone) ... ok
+test_negative_payment (test_project.StorageTests.test_negative_payment) ... ok
+test_payment_reconciliation (test_project.StorageTests.test_payment_reconciliation) ... ok
+test_rollback_snapshot (test_project.StorageTests.test_rollback_snapshot) ... ok
+test_roundtrip_file (test_project.StorageTests.test_roundtrip_file) ... ok
+test_totals (test_project.StorageTests.test_totals) ... ok
+test_type_constraint (test_project.StorageTests.test_type_constraint) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 1.631s
+
+OK

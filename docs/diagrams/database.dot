@@ -1,0 +1,24 @@
+digraph Database {
+ graph [rankdir=TB,bgcolor="white",nodesep=.3,ranksep=.55];
+ node [shape=record,fontname="DejaVu Sans",fontsize=12,color="#586779",style=filled,fillcolor="#f4f6f8"];
+ edge [color="#586779",arrowsize=.6];
+ driver [label="{driver|PK driver_id\lname\l}"];
+ vehicle [label="{vehicle|PK vehicle_id\lFK driver_id\lplate UNIQUE\l}"];
+ session [label="{parking_session|PK session_id\lFK vehicle_id, zone_id\lentry, exit\lcost_cents\l}"];
+ payment [label="{payment|PK payment_id\lFK session_id\lamount_cents\lmethod, paid_at\l}"];
+ zone [label="{zone|PK zone_id\lname, type\lplaces, coefficient\l}"];
+ tariff [label="{tariff|PK zone_id, code, start_hour\lFK zone_id\lend_hour, rate_cents\l}"];
+ work [label="{work_type|PK code\lname, periodicity\lminutes_per_100_places\l}"];
+ task [label="{task|PK task_id\lFK zone_id, service_code\lFK group_id NULL\ldate, duration100\l}"];
+ crew [label="{inspection_group|PK group_id\lname, capacity100\l}"];
+ employee [label="{employee|PK employee_id\lFK group_id\lname, position\l}"];
+ zs [label="{zone_service|PK zone_id, service_code\lFK zone_id, service_code\l}"];
+ meta [label="{metadata|PK key\lvalue JSON\l}"];
+ driver -> vehicle;vehicle -> session;zone -> session;session -> payment;
+ zone -> tariff;zone -> task;work -> task;crew -> task;crew -> employee;
+ zone -> zs;work -> zs;
+ {rank=same;driver;zone;crew;}
+ {rank=same;vehicle;tariff;employee;}
+ {rank=same;session;work;}
+ {rank=same;payment;task;meta;}
+}

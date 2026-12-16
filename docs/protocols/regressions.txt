@@ -1,0 +1,7 @@
+REGRESSION: unequal shifts; task=5h, A=4h, B=8h
+BEFORE: ([], [{'date': datetime.date(2026, 11, 1), 'zone_id': 'Z1', 'service': 'CHECK', 'hours': 5}])
+AFTER: ([{'date': datetime.date(2026, 11, 1), 'zone_id': 'Z1', 'service': 'CHECK', 'hours': 5, 'group_id': 'B'}], [])
+
+REGRESSION: empty groups
+BEFORE: IndexError: index out of range
+AFTER: ([], [{'date': datetime.date(2026, 11, 1), 'zone_id': 'Z1', 'service': 'CHECK', 'hours': 5}])

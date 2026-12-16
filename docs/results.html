@@ -1,0 +1,59 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Планирование эксплуатации парковки</title>
+<style>body{font:18px/1.5 Arial,sans-serif;color:#14263c;background:#eef2f6;margin:0}main{max-width:1120px;margin:auto}section{background:white;padding:38px 44px;margin:24px 0;border-radius:12px}h1{font-size:30px;margin:0 0 8px}h2{font-size:24px;margin:0 0 14px}small{color:#5d6e80}table{border-collapse:collapse;width:100%;margin:24px 0}th,td{text-align:left;padding:12px;border-bottom:1px solid #d5dee7}th{background:#e8eef5}pre{background:#f1f4f8;padding:22px;white-space:pre-wrap;font:16px/1.5 monospace}b{color:#215784}.metrics{display:flex;gap:40px;margin:22px 0}.metrics strong{font-size:30px;display:block}.testlist{columns:2;font:13px/1.7 monospace}.ok{color:#16713b}img{max-width:100%}nav{padding:22px}a{margin-right:24px;color:#24567c}</style>
+<main><nav><a href="#calculation">Расчёт</a><a href="#tests">Тесты</a><a href="#database">SQLite</a><a href="#project">Проект</a></nav><section id="calculation"><h1>План эксплуатации парковки</h1><small>Ноябрь 2026 · искусственный контрольный набор · расчёт Python</small><div class="metrics"><div><strong>55 709,67 ₽</strong>Начислено по сессиям</div><div><strong>130</strong>Сессий</div><div><strong>62 из 68</strong>Назначено заданий</div></div><table><tr><th>Зона</th><th>Сессий</th><th>Начислено, ₽</th></tr><tr><td>Центральная зона</td><td>42</td><td>27,441.67</td></tr><tr><td>Средняя зона</td><td>58</td><td>21,648.00</td></tr><tr><td>Периферийная зона</td><td>30</td><td>6,620.00</td></tr></table><h2>Недостаток сменного времени</h2><p>11, 18 и 25 ноября: по два задания CHECK остались без группы.<br>Центральная зона — 3,6 ч, периферийная — 2,4 ч.</p><p>Результат сохранён в data/schedule_2026_11.csv.</p></section><section id="tests"><h1>Проверки Python и Java</h1><div class="metrics"><div><strong class="ok">42 / 42</strong>Автоматизированных тестов</div><div><strong class="ok">Совпало</strong>201 строк базового сравнения</div><div><strong>6</strong>Общих сценариев</div></div><p>Границы тарифа, полночь, бесплатный интервал, разные смены, отсутствие групп, SQLite и откат снимка.</p><div class="testlist">test_daily_reset <span class="ok">OK</span><br>test_day <span class="ok">OK</span><br>test_duplicate_group <span class="ok">OK</span><br>test_empty_groups <span class="ok">OK</span><br>test_empty_revenue <span class="ok">OK</span><br>test_free_interval <span class="ok">OK</span><br>test_input_unchanged <span class="ok">OK</span><br>test_invalid_periodicity <span class="ok">OK</span><br>test_invalid_time <span class="ok">OK</span><br>test_leap_year <span class="ok">OK</span><br>test_midnight <span class="ok">OK</span><br>test_monthly <span class="ok">OK</span><br>test_multiple_days <span class="ok">OK</span><br>test_negative_duration <span class="ok">OK</span><br>test_night <span class="ok">OK</span><br>test_oversized_task <span class="ok">OK</span><br>test_reference_schedule <span class="ok">OK</span><br>test_revenue_reference <span class="ok">OK</span><br>test_tariff_boundary <span class="ok">OK</span><br>test_timezone_contract <span class="ok">OK</span><br>test_unequal_shifts_regression <span class="ok">OK</span><br>test_weekdays_holiday <span class="ok">OK</span><br>test_weekly <span class="ok">OK</span><br>test_zero_session <span class="ok">OK</span><br>test_cross_midnight <span class="ok">OK</span><br>test_free_interval_removed <span class="ok">OK</span><br>test_no_groups <span class="ok">OK</span><br>test_no_holidays <span class="ok">OK</span><br>test_reference <span class="ok">OK</span><br>test_unequal_shifts <span class="ok">OK</span><br>test_capacity_decrease <span class="ok">OK</span><br>test_capacity_insert <span class="ok">OK</span><br>test_capacity_update <span class="ok">OK</span><br>test_integrity <span class="ok">OK</span><br>test_missing_group <span class="ok">OK</span><br>test_missing_zone <span class="ok">OK</span><br>test_negative_payment <span class="ok">OK</span><br>test_payment_reconciliation <span class="ok">OK</span><br>test_rollback_snapshot <span class="ok">OK</span><br>test_roundtrip_file <span class="ok">OK</span><br>test_totals <span class="ok">OK</span><br>test_type_constraint <span class="ok">OK</span><br></div><pre>
+----------------------------------------------------------------------
+Ran 42 tests in 1.631s
+
+OK</pre></section><section id="database"><h1>Контроль базы данных SQLite</h1><small>Результаты запросов после сохранения и повторного чтения снимка</small><pre>{
+  &quot;revenue&quot;: [
+    [
+      &quot;Z1&quot;,
+      42,
+      2744167
+    ],
+    [
+      &quot;Z2&quot;,
+      58,
+      2164800
+    ],
+    [
+      &quot;Z3&quot;,
+      30,
+      662000
+    ]
+  ],
+  &quot;tasks&quot;: [
+    68,
+    62,
+    6
+  ],
+  &quot;foreign_keys&quot;: [],
+  &quot;integrity&quot;: &quot;ok&quot;,
+  &quot;unpaid&quot;: [],
+  &quot;overload&quot;: []
+}</pre><p>Суммы хранятся в копейках, длительности — в сотых часа.<br>Платежи демонстрационные; банковский шлюз не подключён.</p></section><section id="project"><h1>Состав проекта parking-practice</h1><p>Python · Java 21 · SQLite · unittest · Git</p><pre>.gitignore
+GITHUB.md
+README.md
+data/README.md
+data/input.tsv
+data/sample_data.json
+data/schedule_2026_11.csv
+docs/changes.md
+docs/diagrams/classes.dot
+docs/diagrams/database.dot
+docs/protocols/demo.txt
+docs/protocols/environment.txt
+docs/protocols/java_result.tsv
+docs/protocols/python_result.tsv
+docs/protocols/sql_checks.json
+docs/protocols/tests.txt
+docs/results.html
+java/src/parking/ParkingApp.java
+sql/schema.sql
+src/algorithms.py
+src/algorithms_stage2.py
+src/evidence.py
+src/interop.py
+src/main.py
+src/storage.py
+tests/test_project.py</pre><p>README.md содержит команды запуска. GITHUB.md описывает загрузку в новый репозиторий.</p></section></main></html>

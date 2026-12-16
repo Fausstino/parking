@@ -1,0 +1,19 @@
+digraph Classes {
+ graph [rankdir=TB,bgcolor="white",nodesep=.35,ranksep=.5];
+ node [shape=record,fontname="DejaVu Sans",fontsize=12,style=filled,fillcolor="#f4f6f8",color="#586779"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#586779"];
+ Entity [label="{Entity abstract|− id: String|+ id(): String\l+ kind(): String abstract\l}"];
+ Zone [label="{Zone|− places: int\l− coefficient: BigDecimal\l− services: List\l|+ places()\l+ kind()\l}"];
+ Crew [label="{Crew|− capacity: long|+ capacity()\l+ kind()\l}"];
+ Zone -> Entity [arrowhead=empty];Crew -> Entity [arrowhead=empty];
+ Planner [label="{Planner|− costs: CostPolicy\l− assignment: AssignmentPolicy\l|+ build(...)\l+ run(Input)\l}"];
+ CostPolicy [label="{CostPolicy interface|+ cents(Session, Zone, tariffs, freeMinutes)}"];
+ PeriodTariffPolicy [label="{PeriodTariffPolicy|+ cents(...)}"];
+ AssignmentPolicy [label="{AssignmentPolicy interface|+ assign(tasks, crews)}"];
+ LeastLoadedPolicy [label="{LeastLoadedPolicy|+ assign(...)}"];
+ PeriodTariffPolicy -> CostPolicy [arrowhead=empty,style=dashed];LeastLoadedPolicy -> AssignmentPolicy [arrowhead=empty,style=dashed];
+ Planner -> CostPolicy [label="uses"];Planner -> AssignmentPolicy [label="uses"];
+ Planner -> Zone [style=dotted];Planner -> Crew [style=dotted];
+ records [label="{Immutable records|Session\lTariff\lService\lTask\lAssignment\l}"];
+ Planner -> records [style=dotted];
+}
